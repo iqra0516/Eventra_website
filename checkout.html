@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checkout – Eventra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234aa3ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231243c7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M10%2022a4%204%200%200%201%204-4h36a4%204%200%200%201%204%204v5a5%205%200%200%200%200%2010v5a4%204%200%200%201-4%204H14a4%204%200%200%201-4-4v-5a5%205%200%200%200%200-10z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2023l3%206.2%206.8.9-5%204.7%201.2%206.7-6-3.3-6%203.3%201.2-6.7-5-4.7%206.8-.9z%22%20fill%3D%22%23f5b942%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=9"></head>
+<body data-page="events"><div id="site-header"></div>
+<main id="main" class="container" style="padding:30px 0 20px">
+<div class="stepper" aria-label="Booking progress"><div class="done"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-check'/></svg> 1. Event</div><div class="done"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-check'/></svg> 2. Seats</div><div class="cur" aria-current="step">3. Checkout</div><div>4. Ticket</div></div>
+<div id="w"></div></main><div id="site-footer"></div>
+<script src="js/app.js?v=9"></script>
+<script>
+if(requireLogin()){
+const cart=store.get("cart",null),e=cart&&getEvent(cart.eventId),u=me();
+if(!e||!cart.seats.length){$("#w").innerHTML=`<div class="empty"><b><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-cart'/></svg></b><h2>Your cart is empty</h2><p class="sub">Choose an event and seats first.</p><a class="btn btn-primary" href="events.html">Browse events</a></div>`}
+else{
+const sub=cart.seats.reduce((s,i)=>s+seatPrice(e,i),0),fee=Math.round(sub*.05);let disc=0;
+$("#w").innerHTML=`<div class="layout lay340"><form class="panel" id="f" novalidate><h1 style="font-size:1.5rem;margin-bottom:18px">Checkout</h1>
+<h3>Attendee details</h3>
+<div class="row2"><div class="field" style="margin-top:12px"><label for="nm">Full name</label><input id="nm" value="${esc(u.name)}" autocomplete="name"></div><div class="field" style="margin-top:12px"><label for="em">Email</label><input id="em" type="email" value="${esc(u.email)}" autocomplete="email"></div></div>
+<div class="field"><label for="ph">Mobile number</label><input id="ph" value="${esc(u.phone||"")}" placeholder="0300-1234567" autocomplete="tel"><span class="hint">Your ticket and updates are sent here.</span></div>
+<h3 style="margin-top:8px">Payment method</h3><div class="pay" style="margin-top:12px"><label><input type="radio" name="pm" value="card" checked> <svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-card'/></svg> Credit / debit card</label><label><input type="radio" name="pm" value="jazz"> <svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-phone-app'/></svg> JazzCash</label><label><input type="radio" name="pm" value="easy"> <svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-wallet'/></svg> Easypaisa</label><label><input type="radio" name="pm" value="cod"> <svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-cash'/></svg> Pay at venue</label></div>
+<div id="cardf"><div class="field"><label for="cn">Card number</label><input id="cn" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="19" autocomplete="cc-number"></div>
+<div class="field"><label for="exm">Card expiry date</label><div class="row2"><select id="exm" aria-label="Expiry month" autocomplete="off"><option value="">Month</option></select><select id="exy" aria-label="Expiry year" autocomplete="off"><option value="">Year</option></select></div><input type="hidden" id="ex"><span class="hint" id="exsel" aria-live="polite"></span></div>
+<div class="field"><label for="cv">CVV</label><input id="cv" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc"></div></div>
+<div id="walletf" style="display:none" class="field"><label for="wn">Wallet account number</label><input id="wn" placeholder="0300-1234567"></div>
+<div class="field"><label style="flex-direction:row;display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" id="tc" style="width:auto;margin-top:5px"> I agree to the booking terms and the cancellation policy.</label></div>
+<button class="btn btn-primary btn-block" id="pay" type="submit">Pay ${money(sub+fee)}</button><p class="hint meta" style="text-align:center;margin-top:10px"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-lock'/></svg> Demo payment – no real money is charged.</p></form>
+<aside class="panel sticky" aria-label="Order summary"><h3>Order summary</h3><p><b>${esc(e.title)}</b></p><p class="meta"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-calendar'/></svg> ${fdate(e.date)} · ${e.time}<br><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-pin'/></svg> ${esc(e.venue)}, ${e.city}</p>
+<div class="tags">${cart.seats.map(s=>`<span class="tag">${s}</span>`).join("")}</div>
+<div class="sumline"><span>Tickets (${cart.seats.length})</span><span>${money(sub)}</span></div><div class="sumline"><span>Service fee (5%)</span><span>${money(fee)}</span></div><div class="sumline" id="dl" style="display:none;color:var(--ok)"><span>Promo discount</span><span id="dv"></span></div><div class="sumline total"><span>Total</span><span id="tt">${money(sub+fee)}</span></div>
+<div class="field" style="margin-top:16px"><label for="pc">Promo code</label><div style="display:flex;gap:8px"><input id="pc" placeholder="Try PASS10"><button type="button" class="btn btn-ghost" id="ap">Apply</button></div></div>
+<a href="seat-selection.html?id=${e.id}" class="btn btn-ghost btn-block">← Change seats</a></aside></div>`;
+const total=()=>sub+fee-disc;
+const payLabel=()=>$("#pay").textContent=($("input[name=pm]:checked").value==="cod"?"Book now · ":"Pay ")+money(total());
+$("#ap").onclick=()=>{const c=$("#pc").value.trim().toUpperCase();if(c==="PASS10"){disc=Math.round(sub*.1);$("#dl").style.display="flex";$("#dv").textContent="– "+money(disc);$("#tt").textContent=money(total());payLabel();toast("Promo applied: 10% off")}else toast("Invalid promo code","err")};
+const toggle=()=>{const v=$("input[name=pm]:checked").value;$("#cardf").style.display=v==="card"?"":"none";$("#walletf").style.display=v==="jazz"||v==="easy"?"":"none";payLabel()};
+$$("input[name=pm]").forEach(r=>r.onchange=toggle);
+$("#cn").oninput=ev=>{ev.target.value=ev.target.value.replace(/\D/g,"").slice(0,16).replace(/(.{4})/g,"$1 ").trim()};
+["January","February","March","April","May","June","July","August","September","October","November","December"].forEach((m,i)=>{const n=String(i+1).padStart(2,"0");$("#exm").add(new Option(n+" - "+m,n))});
+for(let y=new Date().getFullYear(),i=0;i<11;i++)$("#exy").add(new Option(y+i,String(y+i).slice(2)));
+$("#exm").onchange=$("#exy").onchange=()=>{const m=$("#exm").value,y=$("#exy").value;$("#ex").value=m||y?m+"/"+y:"";$("#exsel").textContent=m&&y?"You selected: "+$("#exm").selectedOptions[0].text.slice(5)+" 20"+y:"";if(m&&y)setErr($("#ex"),chk.ex($("#ex").value))};
+const chk={nm:v=>rules.name(v),em:v=>rules.email(v),ph:v=>rules.phone(v),
+ cn:v=>v.replace(/\s/g,"").length===16?"":"Card number must be 16 digits",
+ ex:v=>{const [m,y]=v.split("/");if(!m||!y)return"Select expiry month and year";return new Date(2000+ +y,+m,1)>new Date()?"":"This card has expired"},
+ cv:v=>/^\d{3,4}$/.test(v)?"":"CVV must be 3 or 4 digits",wn:v=>rules.phone(v)};
+Object.keys(chk).filter(k=>k!=="ex").forEach(k=>$("#"+k).addEventListener("blur",()=>setErr($("#"+k),chk[k]($("#"+k).value))));
+$("#f").onsubmit=ev=>{ev.preventDefault();const pm=$("input[name=pm]:checked").value;let keys=["nm","em","ph"];if(pm==="card")keys.push("cn","ex","cv");if(pm==="jazz"||pm==="easy")keys.push("wn");
+ let first=null;keys.forEach(k=>{const m=chk[k]($("#"+k).value);setErr($("#"+k),m);if(m&&!first)first=$("#"+k)});
+ if(first){(first.id==="ex"?$("#exm"):first).focus();toast("Please fix the highlighted fields","err");return}
+ if(!$("#tc").checked){toast("Please accept the booking terms","err");$("#tc").focus();return}
+ const taken=takenSeats(e);if(cart.seats.some(s=>taken.includes(s))){toast("Sorry, a seat was just booked by someone else","err");setTimeout(()=>location.href="seat-selection.html?id="+e.id,1200);return}
+ const btn=$("#pay");btn.disabled=true;btn.textContent=pm==="cod"?"Booking…":"Processing payment…";
+ setTimeout(()=>{const id="PP"+Date.now().toString(36).toUpperCase().slice(-7);
+  const bk=store.get("bookings",[]);bk.push({id,email:u.email,eventId:e.id,seats:cart.seats,total:total(),name:$("#nm").value.trim(),phone:$("#ph").value.trim(),pay:pm,exp:pm==="card"?$("#ex").value.replace("/","/20"):"",status:"confirmed",at:new Date().toISOString()});store.set("bookings",bk);
+  store.set("taken_"+e.id,[...store.get("taken_"+e.id,[]),...cart.seats]);store.set("cart",null);location.replace("confirmation.html?b="+id)},1400)}}}
+</script></body></html>

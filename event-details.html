@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event Details – Eventra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234aa3ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231243c7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M10%2022a4%204%200%200%201%204-4h36a4%204%200%200%201%204%204v5a5%205%200%200%200%200%2010v5a4%204%200%200%201-4%204H14a4%204%200%200%201-4-4v-5a5%205%200%200%200%200-10z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2023l3%206.2%206.8.9-5%204.7%201.2%206.7-6-3.3-6%203.3%201.2-6.7-5-4.7%206.8-.9z%22%20fill%3D%22%23f5b942%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=9"></head>
+<body data-page="events"><div id="site-header"></div>
+<main id="main" class="container"><div id="d"></div></main>
+<div id="site-footer"></div>
+<script src="js/app.js?v=9"></script>
+<script>
+const e=getEvent(qs("id"));const box=$("#d");
+if(!e){box.innerHTML=`<div class="empty" style="margin:60px 0"><b><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-alert'/></svg></b><h2>Event not found</h2><p class="sub">The event may have been removed.</p><a class="btn btn-primary" href="events.html">Back to events</a></div>`}
+else{const left=seatsLeft(e),total=ROWS.length*COLS,pct=Math.round((total-left)/total*100),w=wish().includes(e.id);document.title=e.title+" – Eventra";
+box.innerHTML=`<div class="crumbs" style="padding-top:22px;color:var(--ink2)"><a href="index.html">Home</a> › <a href="events.html">Events</a> › ${esc(e.title)}</div>
+<div class="dwrap"><div><div class="dbanner">${imgFor(e,true)}</div>
+ <div class="tags"><span class="tag">${e.type==="seminar"?"Seminar":"Sports match"}</span><span class="tag">${e.cat}</span><span class="tag">${e.city}</span></div>
+ <h1 style="font-size:2rem;margin:8px 0">${esc(e.title)}</h1><p class="sub">${esc(e.who)}</p>
+ <div class="infogrid"><div class="info"><small>Date</small><b>${fdate(e.date)}</b></div><div class="info"><small>Time</small><b>${e.time}</b></div><div class="info"><small>Venue</small><b>${esc(e.venue)}</b></div><div class="info"><small>City</small><b>${e.city}</b></div></div>
+ <h2 style="font-size:1.3rem;margin-top:10px">About this event</h2><p class="sub" style="margin-top:8px">${esc(e.desc)}</p>
+ <h2 style="font-size:1.3rem">What's included</h2><ul class="ul-check"><li>Digital QR ticket sent instantly</li><li>Free cancellation up to 24 hours before the event</li><li>${e.type==="seminar"?"Certificate of attendance and resource pack":"Access to fan zone and food stalls"}</li><li>Wheelchair-accessible seating on request</li></ul>
+ <h2 style="font-size:1.3rem">Ticket categories</h2><div class="steps" style="margin-top:12px">
+ <div class="step"><div class="ic" style="background:#cfe9ff"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-seat'/></svg></div><h3>Standard</h3><p>Rows F–H</p><b class="price">${money(e.price)}</b></div>
+ <div class="step"><div class="ic" style="background:#d7f5ee"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-sofa'/></svg></div><h3>Premium</h3><p>Rows C–E</p><b class="price">${money(e.price*1.5)}</b></div>
+ <div class="step"><div class="ic" style="background:#ffe2a8"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-crown'/></svg></div><h3>VIP</h3><p>Rows A–B</p><b class="price">${money(e.price*2.5)}</b></div></div></div>
+<aside class="panel sticky" aria-label="Booking summary"><div class="price" style="font-size:1.6rem"><small>from</small> ${money(e.price)}</div>
+ <div class="progress" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
+ <p class="meta" style="margin-bottom:16px">${pct}% booked · ${left} seats left${left<25?" <svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-flame'/></svg>":""}</p>
+ <a class="btn btn-primary btn-block" href="seat-selection.html?id=${e.id}">Select seats →</a>
+ <button class="btn btn-ghost btn-block" id="wb" style="margin-top:10px">${w?ic("heart","on")+" Saved to wishlist":ic("heart")+" Save to wishlist"}</button>
+ <button class="btn btn-ghost btn-block" id="sh" style="margin-top:10px"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-link'/></svg> Copy event link</button>
+ <p class="hint meta" style="margin-top:14px"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-lock'/></svg> Secure checkout · Instant confirmation</p></aside></div>`;
+$("#wb").onclick=()=>{let ws=wish();const had=ws.includes(e.id);ws=had?ws.filter(x=>x!==e.id):[...ws,e.id];store.set("wish",ws);$("#wb").innerHTML=had?ic("heart")+" Save to wishlist":ic("heart","on")+" Saved to wishlist";toast(had?"Removed from wishlist":"Saved to wishlist")};
+$("#sh").onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(location.href):Promise.reject()).then(()=>toast("Link copied")).catch(()=>toast("Copy the address from your browser bar","err"))}}
+</script></body></html>

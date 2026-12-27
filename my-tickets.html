@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Tickets – Eventra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234aa3ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231243c7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M10%2022a4%204%200%200%201%204-4h36a4%204%200%200%201%204%204v5a5%205%200%200%200%200%2010v5a4%204%200%200%201-4%204H14a4%204%200%200%201-4-4v-5a5%205%200%200%200%200-10z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2023l3%206.2%206.8.9-5%204.7%201.2%206.7-6-3.3-6%203.3%201.2-6.7-5-4.7%206.8-.9z%22%20fill%3D%22%23f5b942%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=9"></head>
+<body data-page="tickets"><div id="site-header"></div>
+<div class="phead"><div class="container"><div class="crumbs"><a href="index.html">Home</a> › My tickets</div><h1>My tickets</h1><p>Your bookings and saved events in one place.</p></div></div>
+<main id="main"><section style="padding-top:36px"><div class="container">
+<div class="chips" role="tablist"><button class="chip on" role="tab" data-v="bk">Bookings</button><button class="chip" role="tab" data-v="ws">Wishlist</button></div>
+<div id="out"></div></div></section></main><div id="site-footer"></div>
+<script src="js/app.js?v=9"></script>
+<script>
+if(requireLogin()){let v="bk";
+function render(){const u=me();
+ if(v==="ws"){const l=wish().map(getEvent).filter(Boolean);$("#out").innerHTML=l.length?`<div class="grid">${l.map(cardHTML).join("")}</div>`:`<div class="empty"><b><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-heart'/></svg></b><h3>No saved events</h3><p class="sub">Tap the heart on any event to save it.</p><a class="btn btn-primary" href="events.html">Browse events</a></div>`;bindHearts();$$("#out [data-heart]").forEach(h=>h.addEventListener("click",render));return}
+ const l=store.get("bookings",[]).filter(b=>b.email===u.email).reverse();
+ $("#out").innerHTML=l.length?`<div class="tlist">${l.map(b=>{const e=getEvent(b.eventId);return `<div class="trow"><div class="art">${imgFor(e)}</div><div><h3>${esc(e.title)}</h3><p class="meta"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-calendar'/></svg> ${fdate(e.date)} · ${e.time} · <svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-pin'/></svg> ${esc(e.venue)}</p><p class="meta">Seats: <b>${b.seats.join(", ")}</b> · ${money(b.total)} · ID ${b.id}</p></div>
+ <div style="display:grid;gap:8px;justify-items:end"><span class="status" style="${b.status==="cancelled"?"background:#fee2e2;color:#991b1b":""}">${b.status==="cancelled"?"Cancelled":"Confirmed"}</span>${b.status==="confirmed"?`<a class="btn btn-primary" href="confirmation.html?b=${b.id}">View ticket</a>${new Date(evStart(e))-Date.now()>864e5?`<button class="btn btn-danger" data-c="${b.id}">Cancel</button>`:""}`:""}</div></div>`}).join("")}</div>`
+ :`<div class="empty"><b><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-ticket'/></svg></b><h3>No bookings yet</h3><p class="sub">When you book an event, your ticket will appear here.</p><a class="btn btn-primary" href="events.html">Find an event</a></div>`;
+ $$("[data-c]").forEach(x=>x.onclick=()=>confirmBox("Cancel this booking?","Your seats will be released. This cannot be undone.","Yes, cancel",()=>{const all=store.get("bookings",[]),b=all.find(y=>y.id===x.dataset.c);b.status="cancelled";store.set("bookings",all);store.set("taken_"+b.eventId,store.get("taken_"+b.eventId,[]).filter(s=>!b.seats.includes(s)));toast("Booking cancelled. Refund in 3–5 working days.");render()}))}
+$$(".chip").forEach(c=>c.onclick=()=>{$$(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");v=c.dataset.v;render()});render()}
+</script></body></html>

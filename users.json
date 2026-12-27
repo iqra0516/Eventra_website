@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Demo User",
+    "email": "demo@eventra.com",
+    "phone": "0300-1234567",
+    "pass": "Demo@123"
+  },
+  {
+    "name": "Test User",
+    "email": "test@mail.com",
+    "phone": "0300-1234567",
+    "pass": "Passw0rdX"
+  }
+]

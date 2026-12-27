@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eventra – Book Seminar & Sports Match Tickets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234aa3ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231243c7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M10%2022a4%204%200%200%201%204-4h36a4%204%200%200%201%204%204v5a5%205%200%200%200%200%2010v5a4%204%200%200%201-4%204H14a4%204%200%200%201-4-4v-5a5%205%200%200%200%200-10z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2023l3%206.2%206.8.9-5%204.7%201.2%206.7-6-3.3-6%203.3%201.2-6.7-5-4.7%206.8-.9z%22%20fill%3D%22%23f5b942%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=9"></head>
+<body data-page="home"><div id="site-header"></div>
+<main id="main">
+<section class="hero" style="padding-bottom:110px">
+ <div class="slide" style="background-image:url(https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1800&q=70)"></div>
+ <div class="slide" style="background-image:url(https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=1800&q=70)"></div>
+ <div class="slide" style="background-image:url(https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1800&q=70)"></div>
+ <div class="hero-ov"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+ <div class="container"><div>
+  <span class="pill"><b></b><span>Tickets selling fast · <span id="nEv">25</span> live events in <span id="nCt">10</span> cities</span></span>
+  <h1>Feel the thrill.<br><em>Live the moment.</em></h1>
+  <p class="lead">Book seats for seminars and sports matches in under two minutes. Pick your exact seat, pay securely and get your QR ticket instantly.</p>
+  <form class="searchbox" id="sf" role="search" aria-label="Search events">
+   <input id="q" type="search" placeholder="Search events, teams, venues…" aria-label="Search events">
+   <select id="t" aria-label="Event type"><option value="">All types</option><option value="seminar">Seminars</option><option value="sport">Sports</option></select>
+   <button class="btn btn-accent" type="submit">Search</button></form>
+  <div class="quick"><span>Popular:</span><a href="events.html?q=cricket">🏏 Cricket</a><a href="events.html?q=football">⚽ Football</a><a href="events.html?type=seminar">🎤 Seminars</a><a href="events.html?q=basketball">🏀 Basketball</a></div>
+ </div>
+ <div class="hero-side" aria-hidden="true">
+  <div class="fc c1" id="heroCard"></div>
+ </div></div>
+ <div class="scrolldown"><i></i>Scroll</div>
+</section>
+
+<section class="rating-strip" aria-label="Customer rating">
+ <div class="container rating-strip-inner">
+  <span class="rating-strip-icon"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"/></svg></span>
+  <div><strong><span id="avgR" style="font-size:inherit;color:inherit">4.8</span> <span>/ 5</span></strong><div class="rating-stars" id="avgS" aria-label="Average rating">★★★★★</div></div>
+  <div class="rating-strip-copy"><b>Rated by real event-goers</b><small id="avgN">Average of customer reviews.</small></div>
+ </div>
+</section>
+
+<section style="padding:56px 0 0"><div class="container"><div class="rv"><span class="eyebrow">Categories</span><h2 class="title">Browse by category</h2><p class="sub">Tap a category to see matching events</p></div>
+ <div class="cats rv" id="cats"></div></div></section>
+
+<section><div class="container"><div class="rv"><span class="eyebrow">Explore</span><h2 class="title">Find your kind of event</h2><p class="sub">From expert-led seminars to stadium nights</p></div>
+ <div class="tiles">
+  <a class="tile rv d1" href="events.html?type=seminar"><img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"><div><h3>🎤 Seminars</h3><span>Talks &amp; workshops</span></div></a>
+  <a class="tile rv d2" href="events.html?q=cricket"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"><div><h3>🏏 Cricket</h3><span>Match day thrills</span></div></a>
+  <a class="tile rv d3" href="events.html?q=football"><img src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"><div><h3>⚽ Football</h3><span>Cup &amp; league games</span></div></a>
+  <a class="tile rv d1" href="events.html?q=basketball"><img src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=700&q=70" alt="" loading="lazy" onerror="this.remove()"><div><h3>🏀 Indoor sports</h3><span>Basketball &amp; more</span></div></a>
+ </div></div></section>
+
+<section style="padding-top:0"><div class="container"><div class="rv"><span class="eyebrow">Across Pakistan</span><h2 class="title">Events in your city</h2><p class="sub">Pick a city to see what is on near you</p></div>
+ <div class="cities rv" id="cities"></div></div></section>
+
+<section style="padding-top:0"><div class="container"><div class="rv"><span class="eyebrow">Trending now</span><h2 class="title">Upcoming events</h2><p class="sub">Popular picks selling fast</p></div>
+ <div class="chips" id="chips"><button class="chip on" data-t="">All</button><button class="chip" data-t="seminar">🎤 Seminars</button><button class="chip" data-t="sport">🏆 Sports</button></div>
+ <div class="grid" id="feat"></div>
+ <p style="text-align:center;margin-top:36px"><a class="btn btn-ghost btn-lg" href="events.html">Browse all events →</a></p></div></section>
+
+<section style="padding-top:0"><div class="container"><div class="spot rv" id="spot"></div></div></section>
+
+<section style="background:#fff"><div class="container"><div class="rv" style="text-align:center"><span class="eyebrow">How it works</span><h2 class="title">Book in 4 easy steps</h2><p class="sub">Simple, quick and secure</p></div>
+ <div class="steps"><div class="step rv d1"><span class="num">01</span><div class="ic"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-search'/></svg></div><h3>Find</h3><p>Search or filter by type, city and price.</p></div><div class="step rv d2"><span class="num">02</span><div class="ic"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-calendar'/></svg></div><h3>Review</h3><p>Check date, venue and ticket categories.</p></div><div class="step rv d3"><span class="num">03</span><div class="ic"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-seat'/></svg></div><h3>Pick seats</h3><p>Choose seats on a live seating map.</p></div><div class="step rv d1"><span class="num">04</span><div class="ic"><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-check'/></svg></div><h3>Get ticket</h3><p>Pay and receive your QR e-ticket instantly.</p></div></div></div></section>
+
+<div class="stats" style="--bg-img:url(https://images.unsplash.com/photo-1489944440615-453fc2b6a9a9?auto=format&fit=crop&w=1600&q=60)"><div class="container"><div><b data-n="25" data-s="+" id="stEv">0</b>Events live</div><div><b data-n="5000" data-s="+">0</b>Tickets booked</div><div><b data-n="10" id="stCt">0</b>Cities covered</div><div><b data-n="4.8" data-s="★">0</b>Average rating</div></div></div>
+
+<section><div class="container"><div class="rv" style="text-align:center"><span class="eyebrow">Reviews</span><h2 class="title">What attendees say</h2><p class="sub">Real experiences from our community</p></div>
+ <div class="rvwrap rv"><button class="rnav" id="rprev" aria-label="Previous reviews">‹</button><div class="rtrack" id="rt" tabindex="0" aria-label="Customer reviews"></div><button class="rnav" id="rnext" aria-label="Next reviews">›</button></div>
+ <div class="rfoot"><span id="rcount" aria-live="polite"></span><div class="rdots" id="rd"></div></div>
+ <div class="cta rv" style="margin-top:50px"><h2>Never miss an event</h2><p>Get new seminars and matches straight to your inbox.</p>
+ <form id="nl" novalidate><input type="email" id="nlm" placeholder="Your email address" aria-label="Email address"><button class="btn btn-accent">Subscribe</button></form></div></div></section>
+</main><div id="site-footer"></div>
+<script src="js/app.js?v=9"></script>
+<script>
+let type="";
+function draw(){const list=EVENTS.filter(e=>!type||e.type===type).slice(0,6);$("#feat").innerHTML=list.map(cardHTML).join("");bindHearts()}
+$$("#chips .chip").forEach(c=>c.onclick=()=>{$$("#chips .chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");type=c.dataset.t;draw()});
+$("#sf").onsubmit=e=>{e.preventDefault();location.href="events.html?q="+encodeURIComponent($("#q").value.trim())+"&type="+$("#t").value};
+$("#nl").onsubmit=e=>{e.preventDefault();const i=$("#nlm"),m=rules.email(i.value);if(m){toast(m,"err");i.focus();return}toast("Subscribed! Check your inbox.");i.value=""};
+const nxt=EVENTS.slice().sort((a,b)=>a.date.localeCompare(b.date)).find(e=>new Date(e.date)>new Date())||EVENTS[0];
+$("#heroCard").innerHTML=`${imgFor(EVENTS[1],true)}<div class="in"><small>NEXT UP</small><b style="display:block">${esc(EVENTS[1].title)}</b><div class="cd" data-cd="${evStart(EVENTS[1])}"></div></div>`;
+/* featured events slider (manual: arrows, dots, keyboard, swipe) */
+const FEAT=[1,2,13,4,15,14].map(getEvent);let si=0;
+function drawSpot(i,dir){si=(i+FEAT.length)%FEAT.length;const sp=FEAT[si];
+ $("#spot").innerHTML=`${imgFor(sp,true)}<div class="sbody ${dir?"swap":""}"><span class="pill">${sp.type==="seminar"?"<svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-flame'/></svg> Featured seminar":"🏆 Featured match"}</span><h2>${esc(sp.title)}</h2><p style="opacity:.92">${esc(sp.desc)}</p><p style="margin:10px 0"><b><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-calendar'/></svg> ${fdate(sp.date)}</b> · <svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-pin'/></svg> ${esc(sp.venue)}, ${sp.city}</p><div class="cd" data-cd="${evStart(sp)}"></div><p style="margin-top:22px"><a class="btn btn-accent btn-lg" href="event-details.html?id=${sp.id}">Reserve your seat →</a></p></div>
+ <nav class="snav" aria-label="Featured events"><button class="sbtn" data-s="-1" aria-label="Previous featured event">←</button><span class="sdots">${FEAT.map((_,k)=>`<button class="${k===si?"on":""}" data-g="${k}" aria-label="Show featured event ${k+1} of ${FEAT.length}"></button>`).join("")}</span><button class="sbtn" data-s="1" aria-label="Next featured event">→</button></nav>`;
+ $$("#spot [data-s]").forEach(b=>b.onclick=()=>drawSpot(si+ +b.dataset.s,1));
+ $$("#spot [data-g]").forEach(b=>b.onclick=()=>drawSpot(+b.dataset.g,1));
+ if(window.tickCD)tickCD()}
+drawSpot(0);
+(()=>{const el=$("#spot");let x0=null;el.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});el.addEventListener("touchend",e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)drawSpot(si+(dx<0?1:-1),1)});
+ el.tabIndex=0;el.addEventListener("keydown",e=>{if(e.key==="ArrowRight")drawSpot(si+1,1);if(e.key==="ArrowLeft")drawSpot(si-1,1)})})();
+
+/* reviews slider */
+const REV=[["HR","Hamza R.","Cricket fan, Lahore","Choosing my seat on the map was so easy. I got the ticket in a minute and walked straight in on match day."],
+["MS","Mariam S.","Student, Karachi","Clear steps and no surprises at checkout. Perfect for booking our university seminar for the whole group.","linear-gradient(135deg,#12c7b0,#2563eb)"],
+["UA","Usman A.","Professional, Islamabad","Cancelling and rebooking was painless. Love the clean design and the instant confirmation.","linear-gradient(135deg,#f5b942,#4aa3ff)"],
+["SK","Sana K.","Teacher, Lahore","I booked the Mental Wellness seminar for my class. The seat map made it simple to keep everyone together.","linear-gradient(135deg,#8b5cf6,#4aa3ff)"],
+["AB","Ali B.","Football fan, Islamabad","The semi-final booking took two minutes. QR code scanned at the gate on the first try, no queues at all.","linear-gradient(135deg,#ef4444,#f5b942)"],
+["ZF","Zainab F.","Entrepreneur, Karachi","The startup pitch seminar was great and getting the ticket was even easier. Prices were clear from the start.","linear-gradient(135deg,#0e8f9c,#2bb3c0)"],
+["DH","Daniyal H.","Student, Lahore","Saved a few events to my wishlist and booked them later. The promo code worked perfectly too.","linear-gradient(135deg,#1243c7,#2bb3c0)"],
+["NI","Nimra I.","Designer, Islamabad","Looks great on my phone and everything is easy to find. Confirmation arrived right after payment.","linear-gradient(135deg,#ec4899,#f5b942)"],
+["BT","Bilal T.","Basketball fan, Karachi","Picked front-row seats for the finals. Seeing which seats were taken helped me decide quickly.","linear-gradient(135deg,#f59e0b,#1d5bff)"],
+["FA","Farhan A.","Cricket fan, Multan","Booked the Sultans match from my phone in minutes. The seat map showed exactly where I would be sitting.","linear-gradient(135deg,#16a34a,#4aa3ff)"],
+["RK","Rabia K.","Student, Peshawar","The freelancing summit was worth every rupee, and the ticket was ready in seconds. Easy even for a first-time user.","linear-gradient(135deg,#f5b942,#ef4444)"],
+["TJ","Tariq J.","Business owner, Faisalabad","Registered my whole team for the export seminar in one go. Clear pricing and an instant confirmation.","linear-gradient(135deg,#0a1f44,#4aa3ff)"],
+["SM","Sadia M.","Teacher, Quetta","Finally an easy way to book events in Quetta. The women entrepreneurs seminar was well organised from entry to exit.","linear-gradient(135deg,#a855f7,#f5b942)"],
+["IH","Imran H.","Engineer, Rawalpindi","Got great seats for the ODI. Entry with the QR code took seconds and the family enclosure was comfortable.","linear-gradient(135deg,#1243c7,#f5b942)"],
+["KN","Kinza N.","Student, Hyderabad","The career fair booking was simple and cheap. I could filter by my city and see everything near me.","linear-gradient(135deg,#ec4899,#4aa3ff)"],
+["AS","Adeel S.","Coach, Sialkot","Took my hockey team to the cup final. Booking six seats together was easy because the map shows free seats live.","linear-gradient(135deg,#0e8f9c,#f5b942)"],
+["MZ","Maryam Z.","Marketer, Karachi","The digital marketing masterclass was packed with ideas, and checkout took less than two minutes.","linear-gradient(135deg,#f59e0b,#ec4899)"],
+["HQ","Hassan Q.","Fan, Lahore","Booked the league final and saved two more events to my wishlist. The countdown on the page got me excited.","linear-gradient(135deg,#2563eb,#12c7b0)"]];
+const NEG=[["HA","Hira A.","Student, Lahore","Booking was easy, but the checkout page loaded slowly on my phone and I wasn't sure the payment had gone through. The ticket did arrive in the end.","linear-gradient(135deg,#64748b,#4aa3ff)",3],
+["KR","Kamran R.","Fan, Karachi","I wanted four seats together but the rows had gaps, so we had to split up. A 'best available seats' option would help a lot.","linear-gradient(135deg,#64748b,#f5b942)",2],
+["NS","Noor S.","Teacher, Islamabad","Good range of seminars, but I got no reminder before the event and almost forgot. More evening events would be nice too.","linear-gradient(135deg,#64748b,#12c7b0)",3],
+["WM","Waqas M.","Engineer, Rawalpindi","Smooth booking overall. The promo code box is easy to miss, so I only noticed it after paying.","linear-gradient(135deg,#64748b,#8b5cf6)",4],
+["FD","Farooq D.","Businessman, Faisalabad","The seats I picked were taken by someone else by the time I paid. Seats are only held after payment, which is frustrating on busy matches.","linear-gradient(135deg,#64748b,#ef4444)",1],
+["AL","Areeba L.","Designer, Multan","Nice design, but I couldn't find a way to download my ticket as a PDF. I had to take a screenshot of the QR code.","linear-gradient(135deg,#64748b,#ec4899)",3]];
+[1,4,7,10,13,16].forEach((p,i)=>REV.splice(p,0,NEG[i]));
+const stars=n=>"★".repeat(n)+`<span class="off">${"★".repeat(5-n)}</span>`;
+$("#rt").innerHTML=REV.map(r=>`<article class="testi"><div class="stars" aria-label="${r[5]||5} out of 5 stars">${stars(r[5]||5)}</div><p>${esc(r[3])}</p><div class="who"><div class="av"${r[4]?` style="background:${r[4]}"`:""}>${r[0]}</div><div><b>${esc(r[1])}</b><div class="meta">${esc(r[2])}</div></div></div></article>`).join("");
+{const avg=REV.reduce((s,r)=>s+(r[5]||5),0)/REV.length;$("#avgR").textContent=avg.toFixed(1);$("#avgS").innerHTML=stars(Math.round(avg));$("#avgN").textContent=`Average of ${REV.length} customer reviews, 5,000+ bookings made.`}
+(()=>{const t=$("#rt"),cards=$$(".testi",t),gap=24;
+ const per=()=>Math.max(1,Math.round((t.clientWidth+gap)/(cards[0].offsetWidth+gap)));
+ const pages=()=>Math.ceil(cards.length/per());
+ const cur=()=>Math.round(t.scrollLeft/(t.clientWidth+gap));
+ const go=n=>t.scrollTo({left:Math.max(0,Math.min(n,pages()-1))*(t.clientWidth+gap),behavior:"smooth"});
+ function ui(){const p=cur(),k=per(),a=p*k+1,b=Math.min(cards.length,a+k-1),max=t.scrollWidth-t.clientWidth-4;
+  $("#rcount").textContent=`Showing ${a}–${b} of ${cards.length} reviews`;
+  $("#rprev").disabled=t.scrollLeft<=4;$("#rnext").disabled=t.scrollLeft>=max;
+  $("#rd").innerHTML=Array.from({length:pages()},(_,i)=>`<button class="${i===p?"on":""}" data-p="${i}" aria-label="Reviews page ${i+1}"></button>`).join("");
+  $$("#rd button").forEach(x=>x.onclick=()=>go(+x.dataset.p))}
+ $("#rprev").onclick=()=>go(cur()-1);$("#rnext").onclick=()=>go(cur()+1);
+ let h;t.addEventListener("scroll",()=>{clearTimeout(h);h=setTimeout(ui,60)},{passive:true});addEventListener("resize",ui);
+ t.addEventListener("keydown",e=>{if(e.key==="ArrowRight")go(cur()+1);if(e.key==="ArrowLeft")go(cur()-1)});ui()})();
+const CATN={};EVENTS.forEach(e=>{(CATN[e.cat]=CATN[e.cat]||{n:0,e:e.emoji}).n++});
+$("#cats").innerHTML=Object.keys(CATN).sort((a,b)=>CATN[b].n-CATN[a].n).map(c=>`<a class="cat" href="events.html?q=${encodeURIComponent(c)}"><i>${CATN[c].e}</i><span><b>${c}</b><small>${CATN[c].n} event${CATN[c].n>1?"s":""}</small></span></a>`).join("");
+draw();
+$("#nEv").textContent=EVENTS.length;$("#nCt").textContent=CITIES.length;$("#stEv").dataset.n=EVENTS.length;$("#stCt").dataset.n=CITIES.length;
+$("#cities").innerHTML=CITIES.map(c=>{const n=EVENTS.filter(e=>e.city===c).length;return `<a class="city" href="events.html?city=${encodeURIComponent(c)}" style="background-image:url(&quot;${skyline(c)}&quot;)"><img src="${cityFirst(c)}" alt="${c}" data-i="${cityStart(c)}" onload="cityLoaded(this)" onerror="cityErr(this)"><span><b>${c}</b><small>${n} event${n>1?"s":""}</small></span></a>`}).join("");
+</script></body></html>

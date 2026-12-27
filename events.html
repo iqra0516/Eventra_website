@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Browse Events – Eventra</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%234aa3ff%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231243c7%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Cpath%20d%3D%22M10%2022a4%204%200%200%201%204-4h36a4%204%200%200%201%204%204v5a5%205%200%200%200%200%2010v5a4%204%200%200%201-4%204H14a4%204%200%200%201-4-4v-5a5%205%200%200%200%200-10z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2023l3%206.2%206.8.9-5%204.7%201.2%206.7-6-3.3-6%203.3%201.2-6.7-5-4.7%206.8-.9z%22%20fill%3D%22%23f5b942%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=9"></head>
+<body data-page="events"><div id="site-header"></div>
+<div class="phead"><div class="container"><div class="crumbs"><a href="index.html">Home</a> › Events</div><h1>Browse events</h1><p>Filter by type, city and price to find the right event across Pakistan.</p></div></div>
+<main id="main"><section style="padding-top:36px"><div class="container layout">
+<aside class="panel" aria-label="Filters"><h3>Filters</h3>
+ <div class="field"><label for="q">Search</label><input id="q" type="search" placeholder="Event, team or venue"></div>
+ <div class="field"><label for="type">Type</label><select id="type"><option value="">All</option><option value="seminar">Seminars</option><option value="sport">Sports matches</option></select></div>
+ <div class="field"><label for="city">City</label><select id="city"><option value="">All cities</option></select></div>
+ <div class="field"><label for="max">Max price: <b id="mv">Rs 3,000</b></label><input id="max" type="range" min="500" max="3000" step="100" value="3000" aria-label="Maximum ticket price"><div class="rng"><span>Rs 500</span><span>Rs 3,000</span></div></div>
+ <button class="btn btn-ghost btn-block" id="reset">Reset filters</button></aside>
+<div><div class="toolbar"><div id="count" aria-live="polite" style="font-weight:600"></div>
+ <div class="field" style="margin:0;flex-direction:row;align-items:center;gap:10px"><label for="sort">Sort by</label><select id="sort" style="width:auto"><option value="date">Date (soonest)</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
+ <div class="grid" id="list"></div></div></div></section></main>
+<div id="site-footer"></div>
+<script src="js/app.js?v=9"></script>
+<script>
+$("#city").innerHTML+=CITIES.slice().sort().map(c=>`<option>${c}</option>`).join("");$("#q").value=qs("q")||"";$("#city").value=qs("city")||"";$("#type").value=qs("type")||"";$("#max").value=qs("max")||3000;$("#sort").value=qs("sort")||"date";
+function render(){const q=$("#q").value.toLowerCase().trim(),t=$("#type").value,c=$("#city").value,m=+$("#max").value;$("#mv").textContent=money(m);$("#max").style.setProperty("--pct",((m-500)/2500*100)+"%");
+ let l=EVENTS.filter(e=>(!t||e.type===t)&&(!c||e.city===c)&&e.price<=m&&(!q||(e.title+e.venue+e.who+e.cat+e.city).toLowerCase().includes(q)));
+ const s=$("#sort").value;
+ const p=new URLSearchParams();if($("#q").value)p.set("q",$("#q").value);if(t)p.set("type",t);if(c)p.set("city",c);if(m<3000)p.set("max",m);if(s!=="date")p.set("sort",s);
+ try{history.replaceState(null,"",location.pathname+(p.size?"?"+p:""))}catch(err){}l.sort((a,b)=>s==="low"?a.price-b.price:s==="high"?b.price-a.price:a.date.localeCompare(b.date));
+ $("#count").textContent=l.length+" event"+(l.length===1?"":"s")+" found";
+ $("#list").innerHTML=l.length?l.map(cardHTML).join(""):`<div class="empty" style="grid-column:1/-1"><b><svg class='i' viewBox='0 0 24 24' aria-hidden='true'><use href='#i-search'/></svg></b><h3>No events match your filters</h3><p class="sub">Try a different search or reset the filters.</p><button class="btn btn-primary" onclick="resetAll()">Reset filters</button></div>`;bindHearts()}
+function resetAll(){$("#q").value="";$("#type").value="";$("#city").value="";$("#max").value=3000;$("#sort").value="date";render()}
+$("#reset").onclick=resetAll;["q","type","city","max","sort"].forEach(i=>$("#"+i).addEventListener("input",render));render();
+</script></body></html>
